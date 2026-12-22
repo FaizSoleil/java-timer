@@ -92,17 +92,15 @@ public class TimerWindow extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void timeInputFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_timeInputFieldActionPerformed
-        // TODO add your handling code here:
-//        setTime(formatDuration(getTime()));
-
+        int seconds = Integer.parseInt(timeInputField.getText());
+        invokeTimer(seconds);        
     }//GEN-LAST:event_timeInputFieldActionPerformed
 
     private void confirmButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_confirmButtonActionPerformed
-        // TODO add your handling code here:
-//        setTime(formatDuration(getTime()));
         int seconds = Integer.parseInt(timeInputField.getText());
         invokeTimer(seconds);
     }//GEN-LAST:event_confirmButtonActionPerformed
+
     private void invokeTimer(int seconds) {
         ActionListener countdown = new ActionListener() {
             int remaining = seconds;
@@ -123,24 +121,6 @@ public class TimerWindow extends javax.swing.JFrame {
         Timer timer = new Timer(1000, countdown);
         timer.start();
         
-    }    
-    public static void tick(Timer timer, int seconds) {
-        
-    }
-    
-    // @TODO fix this so getTime can parse from Duration in seconds
-//    private Duration getTime() {
-//        Duration time;
-//        time = Duration.parse(timeInputField.getText());
-//        return time;
-//    }
-    
-//    private String formatDuration(Duration time) {
-//        return String.format(time.toString());
-//    }
-    
-    private void setTime(String time) {
-        timerLabel.setText(time);
     }
     /**
      * @param args the command line arguments
@@ -165,9 +145,6 @@ public class TimerWindow extends javax.swing.JFrame {
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new TimerWindow().setVisible(true));
-        
-        // testing...
-//        timer.start();
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
