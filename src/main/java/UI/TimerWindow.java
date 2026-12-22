@@ -4,11 +4,13 @@
  */
 package UI;
 
-import java.time.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.Timer;
 
 /**
  *
- * @author ACER
+ * @author Soleil
  */
 public class TimerWindow extends javax.swing.JFrame {
     
@@ -91,22 +93,51 @@ public class TimerWindow extends javax.swing.JFrame {
 
     private void timeInputFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_timeInputFieldActionPerformed
         // TODO add your handling code here:
+//        setTime(formatDuration(getTime()));
+
     }//GEN-LAST:event_timeInputFieldActionPerformed
 
     private void confirmButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_confirmButtonActionPerformed
         // TODO add your handling code here:
-        setTime(formatDuration(getTime()));
+//        setTime(formatDuration(getTime()));
+        int seconds = Integer.parseInt(timeInputField.getText());
+        invokeTimer(seconds);
     }//GEN-LAST:event_confirmButtonActionPerformed
-
-    private Duration getTime() {
-        Duration time;
-        time = Duration.parse(timeInputField.getText());
-        return time;
+    private void invokeTimer(int seconds) {
+        ActionListener countdown = new ActionListener() {
+            int remaining = seconds;
+            
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (remaining > 0) {
+                    System.out.println("There's " + remaining + " seconds left.");
+                    remaining--;
+                }
+                if (remaining == 0) {
+                    ((Timer)e.getSource()).stop();
+                    System.out.println("Timer has stopped!");
+                }
+            }
+        };
+        
+        Timer timer = new Timer(1000, countdown);
+        timer.start();
+        
+    }    
+    public static void tick(Timer timer, int seconds) {
+        
     }
     
-    private String formatDuration(Duration time) {
-        return String.format("PT" + time.toString() + "S");
-    }
+    // @TODO fix this so getTime can parse from Duration in seconds
+//    private Duration getTime() {
+//        Duration time;
+//        time = Duration.parse(timeInputField.getText());
+//        return time;
+//    }
+    
+//    private String formatDuration(Duration time) {
+//        return String.format(time.toString());
+//    }
     
     private void setTime(String time) {
         timerLabel.setText(time);
@@ -134,6 +165,9 @@ public class TimerWindow extends javax.swing.JFrame {
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new TimerWindow().setVisible(true));
+        
+        // testing...
+//        timer.start();
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
