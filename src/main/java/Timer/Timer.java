@@ -4,7 +4,7 @@
 
 package Timer;
 
-import UI.TimerWindow;
+import Timer.UI.TimerWindow;
 
 /**
  *
